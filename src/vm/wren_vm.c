@@ -7,6 +7,7 @@
 #include "wren_core.h"
 #include "wren_debug.h"
 #include "wren_primitive.h"
+#include "wren_value.h"
 #include "wren_vm.h"
 
 #if WREN_OPT_META
@@ -382,12 +383,13 @@ static void bindMethod(WrenVM* vm, int methodType, int symbol,
 }
 
 static void callForeign(WrenVM* vm, ObjFiber* fiber,
-                        WrenForeignMethodFn foreign, int numArgs)
+                        WrenForeignMethodFn foreign, int numArgs,
+                        ObjClass* classObj, int symbol)
 {
   ASSERT(vm->apiStack == NULL, "Cannot already be in foreign call.");
   vm->apiStack = fiber->stackTop - numArgs;
 
-  foreign(vm);
+  foreign(vm, classObj->name->value, vm->methodNames.data[symbol]->value);
 
   // Discard the stack slots for the arguments and temporaries but leave one
   // for the result.
@@ -672,7 +674,7 @@ static void createForeign(WrenVM* vm, ObjFiber* fiber, Value* stack)
   ASSERT(vm->apiStack == NULL, "Cannot already be in foreign call.");
   vm->apiStack = stack;
 
-  method->as.foreign(vm);
+  method->as.foreign(vm, classObj->name->value, vm->methodNames.data[symbol]->value);
 
   vm->apiStack = NULL;
 }
@@ -1074,7 +1076,7 @@ static WrenInterpretResult runInterpreter(WrenVM* vm, register ObjFiber* fiber)
           break;
 
         case METHOD_FOREIGN:
-          callForeign(vm, fiber, method->as.foreign, numArgs);
+          callForeign(vm, fiber, method->as.foreign, numArgs, classObj, symbol);
           if (wrenHasError(fiber)) RUNTIME_ERROR();
           break;
 

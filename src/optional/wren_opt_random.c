@@ -37,13 +37,13 @@ static uint32_t advanceState(Well512* well)
   return well->state[well->index];
 }
 
-static void randomAllocate(WrenVM* vm)
+static void randomAllocate(WrenVM* vm, const char* className, const char* signature)
 {
   Well512* well = (Well512*)wrenSetSlotNewForeign(vm, 0, 0, sizeof(Well512));
   well->index = 0;
 }
 
-static void randomSeed0(WrenVM* vm)
+static void randomSeed0(WrenVM* vm, const char* className, const char* signature)
 {
   Well512* well = (Well512*)wrenGetSlotForeign(vm, 0);
 
@@ -54,7 +54,7 @@ static void randomSeed0(WrenVM* vm)
   }
 }
 
-static void randomSeed1(WrenVM* vm)
+static void randomSeed1(WrenVM* vm, const char* className, const char* signature)
 {
   Well512* well = (Well512*)wrenGetSlotForeign(vm, 0);
 
@@ -65,7 +65,7 @@ static void randomSeed1(WrenVM* vm)
   }
 }
 
-static void randomSeed16(WrenVM* vm)
+static void randomSeed16(WrenVM* vm, const char* className, const char* signature)
 {
   Well512* well = (Well512*)wrenGetSlotForeign(vm, 0);
 
@@ -75,7 +75,7 @@ static void randomSeed16(WrenVM* vm)
   }
 }
 
-static void randomFloat(WrenVM* vm)
+static void randomFloat(WrenVM* vm, const char* className, const char* signature)
 {
   Well512* well = (Well512*)wrenGetSlotForeign(vm, 0);
 
@@ -95,7 +95,7 @@ static void randomFloat(WrenVM* vm)
   wrenSetSlotDouble(vm, 0, result);
 }
 
-static void randomInt0(WrenVM* vm)
+static void randomInt0(WrenVM* vm, const char* className, const char* signature)
 {
   Well512* well = (Well512*)wrenGetSlotForeign(vm, 0);
 

@@ -7,7 +7,7 @@
 #include "wren_vm.h"
 #include "wren_opt_meta.wren.inc"
 
-void metaCompile(WrenVM* vm)
+void metaCompile(WrenVM* vm, const char* className, const char* signature)
 {
   const char* source = wrenGetSlotString(vm, 1);
   bool isExpression = wrenGetSlotBool(vm, 2);
@@ -37,7 +37,7 @@ void metaCompile(WrenVM* vm)
   }
 }
 
-void metaGetModuleVariables(WrenVM* vm)
+void metaGetModuleVariables(WrenVM* vm, const char* className, const char* signature)
 {
   wrenEnsureSlots(vm, 3);
   
